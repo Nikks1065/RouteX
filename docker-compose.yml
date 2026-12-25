@@ -1,0 +1,17 @@
+services:
+  routex:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+      - ENGINE_PATH=/app/engine/build/routex_engine
+      - DB_PATH=/app/backend/data/routex.db
+      - CORS_ORIGIN=http://localhost:4000
+    volumes:
+      - routex_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  routex_data:
