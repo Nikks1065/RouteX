@@ -41,7 +41,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
         />
       )}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-[256px] shrink-0 bg-white border-r border-borderwarm flex flex-col transition-transform duration-200 ease-out ${
+        className={`fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-40 w-[256px] shrink-0 bg-white border-r border-borderwarm flex flex-col transition-transform duration-200 ease-out ${
           open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

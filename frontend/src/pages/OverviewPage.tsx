@@ -171,7 +171,7 @@ export const OverviewPage: React.FC = () => {
               center={graph.center}
               height="360px"
               primaryPath={latestPath}
-              showLabels={graph.nodes.length <= 20}
+              showLabels={false}
             />
           ) : (
             <EmptyState

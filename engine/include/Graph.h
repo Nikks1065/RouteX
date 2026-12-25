@@ -185,6 +185,8 @@ private:
 
 // Cross-platform peak RSS measurement (0 if unavailable on platform)
 size_t getProcessPeakRssBytes();
+// True sub-microsecond monotonic timer (QueryPerformanceCounter on Windows, steady_clock elsewhere)
+double highResNowMs();
 
 } // namespace routex
 

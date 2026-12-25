@@ -54,7 +54,7 @@ AStarResult AStar::run(
     res.metrics.algorithm = "astar";
     res.metrics.objective = objectiveToString(objective);
 
-    auto startTime = std::chrono::high_resolution_clock::now();
+    double startTimeMs = highResNowMs();
 
     if (graph.vertexCount() == 0) {
         res.metrics.errorMessage = "Graph is empty";
@@ -82,8 +82,7 @@ AStarResult AStar::run(
             ev.visitedCount = 1;
             res.trace.push_back(ev);
         }
-        auto endTime = std::chrono::high_resolution_clock::now();
-        res.metrics.executionTimeMs = std::chrono::duration<double, std::milli>(endTime - startTime).count();
+        res.metrics.executionTimeMs = highResNowMs() - startTimeMs;
         return res;
     }
 
@@ -207,8 +206,7 @@ AStarResult AStar::run(
         }
     }
 
-    auto endTime = std::chrono::high_resolution_clock::now();
-    res.metrics.executionTimeMs = std::chrono::duration<double, std::milli>(endTime - startTime).count();
+    res.metrics.executionTimeMs = highResNowMs() - startTimeMs;
     res.metrics.estimatedMemoryBytes =
         graph.estimateMemoryBytes() +
         gScore.size() * (sizeof(std::string) + sizeof(double) + 16) +

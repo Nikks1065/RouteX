@@ -54,7 +54,7 @@ DijkstraResult Dijkstra::run(
     res.metrics.algorithm = "dijkstra";
     res.metrics.objective = objectiveToString(objective);
 
-    auto startTime = std::chrono::high_resolution_clock::now();
+    double startTimeMs = highResNowMs();
 
     if (graph.vertexCount() == 0) {
         res.metrics.errorMessage = "Graph is empty";
@@ -87,8 +87,7 @@ DijkstraResult Dijkstra::run(
             ev.visitedCount = 1;
             res.trace.push_back(ev);
         }
-        auto endTime = std::chrono::high_resolution_clock::now();
-        res.metrics.executionTimeMs = std::chrono::duration<double, std::milli>(endTime - startTime).count();
+        res.metrics.executionTimeMs = highResNowMs() - startTimeMs;
         return res;
     }
 
@@ -206,8 +205,7 @@ DijkstraResult Dijkstra::run(
         }
     }
 
-    auto endTime = std::chrono::high_resolution_clock::now();
-    res.metrics.executionTimeMs = std::chrono::duration<double, std::milli>(endTime - startTime).count();
+    res.metrics.executionTimeMs = highResNowMs() - startTimeMs;
     res.metrics.estimatedMemoryBytes =
         graph.estimateMemoryBytes() +
         dist.size() * (sizeof(std::string) + sizeof(double) + 16) +

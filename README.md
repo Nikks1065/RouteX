@@ -30,6 +30,26 @@ RouteX is built to show how classical **Data Structures & Algorithms** power rea
 
 ---
 
+## Screenshots
+
+| Overview Dashboard | Interactive Route Planner |
+| :---: | :---: |
+| ![RouteX Overview](docs/screenshots/overview.png) | ![RouteX Route Planner](docs/screenshots/route-planner.png) |
+
+| Algorithm Visualizer (Real C++ Trace) | Performance Lab (Dijkstra vs A\*) |
+| :---: | :---: |
+| ![RouteX Visualizer](docs/screenshots/visualizer.png) | ![RouteX Performance Lab](docs/screenshots/performance-lab.png) |
+
+<details>
+<summary><strong>View Network Explorer &amp; Traffic Simulator Screenshot</strong></summary>
+<br />
+<p align="center">
+  <img src="docs/screenshots/network-explorer.png" alt="RouteX Network Explorer" width="95%" />
+</p>
+</details>
+
+---
+
 ## Features
 
 | Module | What It Does |

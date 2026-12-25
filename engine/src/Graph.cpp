@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <psapi.h>
 #else
+#include <chrono>
 #include <sys/resource.h>
 #endif
 
@@ -575,6 +576,22 @@ size_t getProcessPeakRssBytes() {
 #endif
     }
     return 0;
+#endif
+}
+
+double highResNowMs() {
+#ifdef _WIN32
+    static LARGE_INTEGER freq = []() {
+        LARGE_INTEGER f;
+        QueryPerformanceFrequency(&f);
+        return f;
+    }();
+    LARGE_INTEGER counter;
+    QueryPerformanceCounter(&counter);
+    return (static_cast<double>(counter.QuadPart) * 1000.0) / static_cast<double>(freq.QuadPart);
+#else
+    auto now = std::chrono::steady_clock::now().time_since_epoch();
+    return std::chrono::duration<double, std::milli>(now).count();
 #endif
 }
 
